@@ -26,6 +26,10 @@ h1 { margin: 0; font-size: 36px; line-height: 1.15; letter-spacing: -0.02em; fon
 .pills { display: flex; flex-wrap: wrap; gap: 8px; }
 .pill { background: var(--card); border: 1px solid var(--line); border-radius: 999px; padding: 7px 14px; font-size: 13px; font-weight: 600; color: var(--ink); }
 .pill.hi { background: var(--accent); border-color: var(--accent); color: #fff; }
+.pill.dl { background: #111827; border-color: #111827; color: #fff; text-decoration: none; cursor: pointer; }
+.pill.dl:hover { opacity: 0.9; }
+.legend-strip { display: flex; flex-wrap: wrap; gap: 8px 16px; padding: 14px 18px; border-top: 1px solid var(--line); background: #fafbfc; font-size: 13px; line-height: 1.5; color: #374151; }
+.legend-strip span b { color: var(--accent); margin-right: 4px; }
 .card { background: var(--card); border: 1px solid var(--line); border-radius: 20px; overflow: hidden; box-shadow: 0 2px 12px rgba(17,24,39,0.04); }
 .hero-stage { position: relative; width: 100%; aspect-ratio: 16 / 9; background: #f5f6f8; }
 .hero-stage img { width: 100%; height: 100%; object-fit: cover; display: block; }
@@ -75,6 +79,7 @@ td.strong { font-weight: 700; color: var(--ink); white-space: nowrap; }
 }
 @media print {
   body { background: #fff; }
+  .pill.dl { display: none; }
   .wrap { max-width: 100%; padding: 12px 16px; }
   .card, .stage-card, .safe-item { break-inside: avoid; box-shadow: none; }
   .sec-title { break-after: avoid; margin-top: 20px; }
@@ -88,9 +93,9 @@ td.strong { font-weight: 700; color: var(--ink); white-space: nowrap; }
     <div>
       <div class="eyebrow">项目方案 02 · 30 小时工程课</div>
       <h1>视觉定位防晒美甲照射台</h1>
-      <p class="sub">侧置视觉识别五指位置 + XYZ 椭圆遮光孔逐指精准照光 · 告别戴露指手套的麻烦</p>
+      <p class="sub">侧置视觉识别五指位置 + XYZ 椭圆遮光孔逐指精准照光 · 课堂用假手与安全可见光，不做真人 UV</p>
     </div>
-    <div class="pills"><span class="pill hi">30 小时课程大纲</span><span class="pill">15 次 × 2h</span><span class="pill">视觉 + 三轴定位</span></div>
+    <div class="pills"><span class="pill hi">30 小时课程大纲</span><span class="pill">15 次 × 2h</span><span class="pill">假手 + 可见光 · 不做真人 UV</span><a class="pill dl" href="uv-nail-vision-lamp.pdf" download>下载 PDF</a></div>
   </div>
 
   <div class="card">
@@ -136,6 +141,7 @@ td.strong { font-weight: 700; color: var(--ink); white-space: nowrap; }
       </svg>
       <span class="concept-tag">概念效果图 · 实机以课堂试装为准</span>
     </div>
+    <div class="legend-strip"><span><b>①</b>XYZ 三轴定位平台（步进丝杠逐指精准移动）</span><span><b>②</b>椭圆形镂空遮光孔头（支持更换 S/M/L 孔片）</span><span><b>③</b>单甲精准光斑（课堂用假手 + 低功率可见光，不做真人 UV）</span><span><b>④</b>侧斜置视觉摄像头（避开顶部遮挡，识别五指位置）</span><span><b>⑤</b>底部指托定位槽（稳定手部姿态）</span></div>
   </div>
 
   <div class="sec-title"><span class="bar"></span>关键结构细节</div>
