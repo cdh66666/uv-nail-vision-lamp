@@ -1,0 +1,245 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>视觉定位防晒美甲照射台 · 项目方案</title>
+<style>
+:root {
+  --bg: #f5f6f8;
+  --card: #ffffff;
+  --ink: #111827;
+  --muted: #6b7280;
+  --line: #e5e7eb;
+  --accent: #0f4c81;
+  --accent-soft: #eef5fc;
+  --warm: #d95d2b;
+  --ok: #15803d;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; background: var(--bg); color: var(--ink); font-family: -apple-system, "PingFang SC", "Microsoft YaHei", "Segoe UI", sans-serif; -webkit-font-smoothing: antialiased; }
+.wrap { max-width: 1120px; margin: 0 auto; padding: 36px 24px 56px; }
+.hero-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 16px; margin-bottom: 18px; }
+.eyebrow { font-size: 12px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent); margin-bottom: 6px; }
+h1 { margin: 0; font-size: 36px; line-height: 1.15; letter-spacing: -0.02em; font-weight: 800; color: var(--ink); }
+.sub { margin: 8px 0 0; font-size: 16px; color: var(--muted); }
+.pills { display: flex; flex-wrap: wrap; gap: 8px; }
+.pill { background: var(--card); border: 1px solid var(--line); border-radius: 999px; padding: 7px 14px; font-size: 13px; font-weight: 600; color: var(--ink); }
+.pill.hi { background: var(--accent); border-color: var(--accent); color: #fff; }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 20px; overflow: hidden; box-shadow: 0 2px 12px rgba(17,24,39,0.04); }
+.hero-stage { position: relative; width: 100%; aspect-ratio: 16 / 9; background: #f5f6f8; }
+.hero-stage img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.hero-stage svg.overlay { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.concept-tag { position: absolute; right: 16px; bottom: 14px; background: rgba(17,24,39,0.72); color: #fff; font-size: 11px; padding: 4px 10px; border-radius: 999px; backdrop-filter: blur(6px); }
+.sec-title { margin: 32px 0 14px; font-size: 20px; font-weight: 800; color: var(--ink); display: flex; align-items: center; gap: 10px; }
+.sec-title span.bar { width: 4px; height: 20px; border-radius: 2px; background: var(--accent); display: inline-block; }
+.grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.grid-2 { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 18px; }
+.zoom-card img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; display: block; border-bottom: 1px solid var(--line); }
+.zoom-body { padding: 14px 16px; }
+.zoom-body b { display: block; font-size: 15px; margin-bottom: 4px; color: var(--ink); }
+.zoom-body p { margin: 0; font-size: 13px; line-height: 1.55; color: var(--muted); }
+.pad { padding: 20px 22px; }
+.kv-list { display: grid; gap: 10px; }
+.kv { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; padding-bottom: 8px; border-bottom: 1px dashed var(--line); font-size: 14px; }
+.kv:last-child { border-bottom: none; padding-bottom: 0; }
+.kv .k { color: var(--muted); }
+.kv .v { font-weight: 700; color: var(--ink); text-align: right; }
+table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+th { text-align: left; background: #f8fafc; color: var(--muted); font-weight: 700; font-size: 12px; padding: 11px 14px; border-bottom: 1px solid var(--line); }
+td { padding: 11px 14px; border-bottom: 1px solid var(--line); vertical-align: top; line-height: 1.5; }
+tr:last-child td { border-bottom: none; }
+td.strong { font-weight: 700; color: var(--ink); white-space: nowrap; }
+.stage-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+.stage-grid.cols-3 { grid-template-columns: repeat(3, 1fr); }
+.stage-card { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 16px 18px; }
+.stage-num { font-size: 12px; font-weight: 800; color: var(--accent); background: var(--accent-soft); display: inline-block; padding: 3px 10px; border-radius: 999px; margin-bottom: 8px; }
+.stage-card h3 { margin: 0 0 6px; font-size: 16px; font-weight: 700; }
+.stage-card ul { margin: 0; padding-left: 18px; font-size: 13px; line-height: 1.65; color: #374151; }
+.stage-check { margin-top: 10px; padding-top: 8px; border-top: 1px dashed var(--line); font-size: 12.5px; color: var(--ok); font-weight: 600; }
+.safe-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+.safe-item { background: var(--card); border: 1px solid var(--line); border-left: 4px solid var(--accent); border-radius: 14px; padding: 14px 16px; }
+.safe-item.warn { border-left-color: var(--warm); }
+.safe-item b { display: block; font-size: 14px; margin-bottom: 4px; }
+.safe-item p { margin: 0; font-size: 13px; line-height: 1.55; color: var(--muted); }
+.footer-bar { margin-top: 28px; background: linear-gradient(120deg, #0f2942, #1d4e78); color: #fff; border-radius: 18px; padding: 22px 28px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px; }
+.footer-bar .left { font-size: 14px; line-height: 1.65; opacity: 0.94; }
+.footer-bar .left b { font-size: 18px; display: block; margin-bottom: 2px; }
+.footer-bar .right { text-align: right; }
+.footer-bar .price { font-size: 36px; font-weight: 800; color: #ffd166; line-height: 1.1; }
+.footer-bar .note { font-size: 12px; opacity: 0.8; margin-top: 4px; }
+@media (max-width: 820px) {
+  .wrap { padding: 20px 14px 36px; }
+  h1 { font-size: 26px; }
+  .grid-3, .grid-2, .stage-grid, .stage-grid.cols-3, .safe-grid { grid-template-columns: 1fr; }
+}
+@media print {
+  body { background: #fff; }
+  .wrap { max-width: 100%; padding: 12px 16px; }
+  .card, .stage-card, .safe-item { break-inside: avoid; box-shadow: none; }
+  .sec-title { break-after: avoid; margin-top: 20px; }
+  .footer-bar { break-inside: avoid; }
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="hero-head">
+    <div>
+      <div class="eyebrow">项目方案 02 · 30 小时工程课</div>
+      <h1>视觉定位防晒美甲照射台</h1>
+      <p class="sub">侧置视觉识别五指位置 + XYZ 椭圆遮光孔逐指精准照光 · 告别戴露指手套的麻烦</p>
+    </div>
+    <div class="pills"><span class="pill hi">30 小时课程大纲</span><span class="pill">15 次 × 2h</span><span class="pill">视觉 + 三轴定位</span></div>
+  </div>
+
+  <div class="card">
+    <div class="hero-stage">
+      <img src="img/hero.jpg" alt="视觉定位防晒美甲照射台">
+      <svg class="overlay" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice">
+        
+    <g>
+      <polyline points="785,255 348,165 330,165" fill="none" stroke="#0f4c81" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle cx="785" cy="255" r="6" fill="#fff" stroke="#0f4c81" stroke-width="3"/>
+      <rect x="88" y="141" width="242" height="48" rx="10" fill="rgba(255,255,255,0.93)" stroke="rgba(15,76,129,0.22)" stroke-width="1.2"/>
+      <text x="322" y="161" text-anchor="end" font-size="16" font-weight="700" fill="#111827">① XYZ 三轴定位平台</text>
+      <text x="322" y="180" text-anchor="end" font-size="12.5" fill="#4b5563">步进丝杠精确定位 · 逐指移动</text>
+    </g>
+    <g>
+      <polyline points="815,420 348,375 330,375" fill="none" stroke="#d95d2b" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle cx="815" cy="420" r="6" fill="#fff" stroke="#d95d2b" stroke-width="3"/>
+      <rect x="102" y="351" width="228" height="48" rx="10" fill="rgba(255,255,255,0.93)" stroke="rgba(15,76,129,0.22)" stroke-width="1.2"/>
+      <text x="322" y="371" text-anchor="end" font-size="16" font-weight="700" fill="#111827">② 椭圆形镂空遮光孔头</text>
+      <text x="322" y="390" text-anchor="end" font-size="12.5" fill="#4b5563">仅透出单个指甲区域 · 支持换孔片</text>
+    </g>
+    <g>
+      <polyline points="810,505 348,575 330,575" fill="none" stroke="#0f4c81" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle cx="810" cy="505" r="6" fill="#fff" stroke="#0f4c81" stroke-width="3"/>
+      <rect x="52" y="551" width="278" height="48" rx="10" fill="rgba(255,255,255,0.93)" stroke="rgba(15,76,129,0.22)" stroke-width="1.2"/>
+      <text x="322" y="571" text-anchor="end" font-size="16" font-weight="700" fill="#111827">③ 单甲精准光斑（假手演示）</text>
+      <text x="322" y="590" text-anchor="end" font-size="12.5" fill="#4b5563">课堂用低功率可见光验证覆盖率</text>
+    </g>
+    <g>
+      <polyline points="1135,255 1292,210 1310,210" fill="none" stroke="#d95d2b" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle cx="1135" cy="255" r="6" fill="#fff" stroke="#d95d2b" stroke-width="3"/>
+      <rect x="1310" y="186" width="228" height="48" rx="10" fill="rgba(255,255,255,0.93)" stroke="rgba(15,76,129,0.22)" stroke-width="1.2"/>
+      <text x="1318" y="206" text-anchor="start" font-size="16" font-weight="700" fill="#111827">④ 侧斜置视觉摄像头</text>
+      <text x="1318" y="225" text-anchor="start" font-size="12.5" fill="#4b5563">避开顶部机构遮挡 · 识别五指位置</text>
+    </g>
+    <g>
+      <polyline points="950,650 1292,680 1310,680" fill="none" stroke="#0f4c81" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle cx="950" cy="650" r="6" fill="#fff" stroke="#0f4c81" stroke-width="3"/>
+      <rect x="1310" y="656" width="192" height="48" rx="10" fill="rgba(255,255,255,0.93)" stroke="rgba(15,76,129,0.22)" stroke-width="1.2"/>
+      <text x="1318" y="676" text-anchor="start" font-size="16" font-weight="700" fill="#111827">⑤ 底部指托定位槽</text>
+      <text x="1318" y="695" text-anchor="start" font-size="12.5" fill="#4b5563">稳定手部姿态 · 防移动越界</text>
+    </g>
+      </svg>
+      <span class="concept-tag">概念效果图 · 实机以课堂试装为准</span>
+    </div>
+  </div>
+
+  <div class="sec-title"><span class="bar"></span>关键结构细节</div>
+  <div class="grid-3">
+      <div class="card zoom-card">
+        <img src="img/detail_1.jpg" alt="XYZ 三轴 + 椭圆遮光孔头">
+        <div class="zoom-body"><b>XYZ 三轴 + 椭圆遮光孔头</b><p>丝杠模组带动带椭圆形镂空的遮光头精准悬停在单枚指甲上方，并支持快速更换不同孔径薄片。</p></div>
+      </div>
+      <div class="card zoom-card">
+        <img src="img/detail_2.jpg" alt="侧斜置视觉摄像头">
+        <div class="zoom-body"><b>侧斜置视觉摄像头</b><p>安装于箱内侧壁斜视手托，完整覆盖五指且绝不与顶部运动机构碰撞遮挡。</p></div>
+      </div>
+      <div class="card zoom-card">
+        <img src="img/detail_3.jpg" alt="单甲精准光斑验证">
+        <div class="zoom-body"><b>单甲精准光斑验证</b><p>课堂使用硅胶假手与低功率可见光逐指巡检，直观拍摄并测量光斑覆盖与越界误差。</p></div>
+      </div></div>
+
+  <div class="sec-title"><span class="bar"></span>工作原理与核心参数</div>
+  <div class="grid-2">
+    <div class="card pad">
+<svg viewBox="0 0 600 250" width="100%" style="display:block">
+  <defs><marker id="ar2" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#0f4c81"/></marker></defs>
+  <text x="10" y="22" font-size="15" font-weight="700" fill="#111827">视觉识别 → 三轴定位 → 联锁安全照光闭环</text>
+  <rect x="14" y="54" width="122" height="68" rx="12" fill="#fff7ed" stroke="#d95d2b" stroke-width="1.8"/>
+  <text x="75" y="82" text-anchor="middle" font-size="13" font-weight="700" fill="#d95d2b">1. 侧视拍照</text>
+  <text x="75" y="102" text-anchor="middle" font-size="11" fill="#4b5563">识别五甲坐标</text>
+  <rect x="164" y="54" width="126" height="68" rx="12" fill="#eef5fc" stroke="#0f4c81" stroke-width="1.8"/>
+  <text x="227" y="82" text-anchor="middle" font-size="13" font-weight="700" fill="#0f4c81">2. 透视标定</text>
+  <text x="227" y="102" text-anchor="middle" font-size="11" fill="#4b5563">像素 → XY 毫米</text>
+  <rect x="318" y="54" width="126" height="68" rx="12" fill="#eef5fc" stroke="#0f4c81" stroke-width="1.8"/>
+  <text x="381" y="82" text-anchor="middle" font-size="13" font-weight="700" fill="#0f4c81">3. 移动遮光孔</text>
+  <text x="381" y="102" text-anchor="middle" font-size="11" fill="#4b5563">XY 对准 · Z 调高</text>
+  <rect x="472" y="54" width="114" height="68" rx="12" fill="#ecfdf5" stroke="#15803d" stroke-width="1.8"/>
+  <text x="529" y="82" text-anchor="middle" font-size="13" font-weight="700" fill="#15803d">4. 定点照光</text>
+  <text x="529" y="102" text-anchor="middle" font-size="11" fill="#4b5563">逐指计时切换</text>
+  <path d="M136,88 L160,88" stroke="#0f4c81" stroke-width="2" marker-end="url(#ar2)"/>
+  <path d="M290,88 L314,88" stroke="#0f4c81" stroke-width="2" marker-end="url(#ar2)"/>
+  <path d="M444,88 L468,88" stroke="#0f4c81" stroke-width="2" marker-end="url(#ar2)"/>
+  <rect x="14" y="152" width="572" height="74" rx="12" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"/>
+  <text x="30" y="176" font-size="13" font-weight="700" fill="#111827">光学与安全实测原则（避免无效设计）</text>
+  <text x="30" y="196" font-size="12" fill="#4b5563">• 固定椭圆孔上下移（Z 轴）仅在近似点光源的标定区间内可调光斑直径；不同指宽另配可换孔片。</text>
+  <text x="30" y="214" font-size="12" fill="#4b5563">• 联锁保护：机构移动中、识别丢失或检测到手部移位 → 立即熄灯，防止光线照到周围皮肤。</text>
+</svg>
+</div>
+    <div class="card pad"><div class="kv-list"><div class="kv"><span class="k">课程总时长</span><span class="v">30 小时（15 次课 × 2 小时）</span></div><div class="kv"><span class="k">核心痛点</span><span class="v">传统 UV 灯全手普照伤皮肤、戴手套麻烦</span></div><div class="kv"><span class="k">相机布置</span><span class="v">箱体侧斜置安装，避开顶部三轴遮挡</span></div><div class="kv"><span class="k">定位方式</span><span class="v">XY 逐指对准椭圆孔 + Z 轴标定高度/可换孔片</span></div><div class="kv"><span class="k">课堂安全形态</span><span class="v">假手模型 + 低功率安全可见光斑验证</span></div><div class="kv"><span class="k">核心量化验收</span><span class="v">五指覆盖率、边缘越界率、移位即熄灯</span></div></div></div>
+  </div>
+
+  <div class="sec-title"><span class="bar"></span>核心硬件与物料选型</div>
+  <div class="card">
+    <table>
+      <thead><tr><th>模块</th><th>推荐选型</th><th>主要作用</th><th>实装边界</th></tr></thead>
+      <tbody><tr><td class='strong'>三轴运动模组</td><td>小型铝型材箱体 + 42/28 步进电机×3 + 丝杠光轴 + 限位开关</td><td>带动遮光孔头完成 XYZ 精准位移</td><td>Z 轴行程先做高度-斑径标定，不靠猜测</td></tr><tr><td class='strong'>视觉与主控</td><td>USB 广角微距摄像头 + 树莓派 / 上位机 Python(OpenCV) + ESP32/GRBL 控制板</td><td>侧视识别五指并换算机械坐标</td><td>需做棋盘格单应性标定消除侧视透视畸变</td></tr><tr><td class='strong'>光学与遮光头</td><td>高指向单颗可见光验证灯珠 + 3D 打印遮光筒 + 磁吸可换椭圆孔片（S/M/L）</td><td>形成清晰低半影单甲光斑</td><td>多颗大面积灯珠易生半影，首版选近似点光源</td></tr><tr><td class='strong'>箱体与手托</td><td>半封闭遮光外壳（配可视化观察窗）+ 硅胶指托定位槽 + 演示假手</td><td>固定手部姿态与课堂安全演示</td><td>学生阶段不直接对真人皮肤使用高功率 UV</td></tr></tbody>
+    </table>
+  </div>
+
+  <div class="sec-title"><span class="bar"></span>课程大纲与阶段验收</div>
+  <div class="stage-grid">
+      <div class="stage-card">
+        <span class="stage-num">阶段 1 · 第 1–3 课（6h）</span>
+        <h3>光学原理与斑径标定实验</h3>
+        <ul><li>对比全手普照与单孔遮光差异，理解半影成因与点光源约束</li><li>设计并 3D 打印 S/M/L 三档椭圆孔片</li><li>实测不同 Z 轴高度下的光斑直径、边缘锐度与重复性</li></ul>
+        <div class="stage-check">验收：产出一张 Z 高度-光斑尺寸实测曲线表，选定可用工作高度区间</div>
+      </div>
+      <div class="stage-card">
+        <span class="stage-num">阶段 2 · 第 4–7 课（8h）</span>
+        <h3>箱体搭建与 XYZ 三轴控制</h3>
+        <ul><li>组装桌面半封闭铝型材框架、手托槽与三轴丝杠模组</li><li>完成步进驱动、限位回零与串口/G-code 坐标移动</li><li>编写五点巡检测试脚本并测定位重复精度</li></ul>
+        <div class="stage-check">验收：指令输入 (X,Y,Z) 定位误差 ≤ 1 mm，限位保护 100% 触发</div>
+      </div>
+      <div class="stage-card">
+        <span class="stage-num">阶段 3 · 第 8–11 课（8h）</span>
+        <h3>侧视摄像头识别与手眼标定</h3>
+        <ul><li>固定侧斜置摄像头，确保五指全入画且不与机构干涉</li><li>用标定板完成透视变换，建立像素坐标到机械坐标的映射</li><li>在假手上实现五枚指甲中心点识别与依次排队</li></ul>
+        <div class="stage-check">验收：假手放回指托，视觉输出的五甲中心与实测点偏差 ≤ 1.5 mm</div>
+      </div>
+      <div class="stage-card">
+        <span class="stage-num">阶段 4 · 第 12–15 课（8h）</span>
+        <h3>安全联锁、五指闭环与答辩</h3>
+        <ul><li>加入安全联锁：运动中、识别丢失或手部晃动时 0.2s 内关灯</li><li>跑通「放手 → 识别 → 逐指精准照光 → 自动回零」完整流程</li><li>拍摄假手五指光斑实拍对比图并整理项目报告</li></ul>
+        <div class="stage-check">验收：连续 3 轮五指巡检均准确覆甲、移动立即熄灯、无机构碰撞</div>
+      </div></div>
+
+  <div class="sec-title"><span class="bar"></span>安全边界与验收标准</div>
+  <div class="safe-grid">
+      <div class="safe-item">
+        <b>课堂一律假手 + 可见光</b>
+        <p>研发、调试与答辩阶段仅使用硅胶假手与低功率安全可见光验证定位，避免紫外线误伤。</p>
+      </div>
+      <div class="safe-item">
+        <b>运动/移位自动熄灯联锁</b>
+        <p>只有三轴完全停稳且视觉确认指甲未移位时才允许开灯；任一异常立即切断光源。</p>
+      </div>
+      <div class="safe-item warn">
+        <b>实事求是的光学边界</b>
+        <p>不宣称「绝对零皮肤照射」；Z 轴仅在标定区间内微调斑径，不同甲宽通过可换椭圆孔片精确匹配。</p>
+      </div></div>
+
+  <div class="footer-bar">
+    <div class="left"><b>视觉定位防晒美甲照射台 · 30 小时项目方案与课程大纲</b>涵盖光学实验、三轴机电、OpenCV 视觉标定与安全联锁，适合科创竞赛与深度工程课。</div>
+    <div class="right">
+      <div class="price">30 课时</div>
+      <div class="note">15 次 × 2h · 含项目方案与完整课纲</div>
+    </div>
+  </div>
+</div>
+</body>
+</html>
