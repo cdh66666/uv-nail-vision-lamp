@@ -78,12 +78,13 @@ td.strong { font-weight: 700; color: var(--ink); white-space: nowrap; }
   .grid-3, .grid-2, .stage-grid, .stage-grid.cols-3, .safe-grid { grid-template-columns: 1fr; }
 }
 @media print {
+  @page { size: A4 portrait; margin: 10mm; }
   body { background: #fff; }
   .pill.dl { display: none; }
-  .wrap { max-width: 100%; padding: 12px 16px; }
+  .wrap { max-width: 100%; padding: 6px 10px; }
   .card, .stage-card, .safe-item { break-inside: avoid; box-shadow: none; }
-  .sec-title { break-after: avoid; margin-top: 20px; }
-  .footer-bar { break-inside: avoid; }
+  .sec-title { break-after: avoid; margin-top: 16px; }
+  .footer-bar { break-inside: avoid; margin-top: 18px; padding: 16px 22px; }
 }
 </style>
 </head>
@@ -152,7 +153,7 @@ td.strong { font-weight: 700; color: var(--ink); white-space: nowrap; }
       </div>
       <div class="card zoom-card">
         <img src="img/detail_2.jpg" alt="侧斜置视觉摄像头">
-        <div class="zoom-body"><b>侧斜置视觉摄像头</b><p>安装于箱内侧壁斜视手托，完整覆盖五指且绝不与顶部运动机构碰撞遮挡。</p></div>
+        <div class="zoom-body"><b>侧斜置视觉摄像头</b><p>安装于箱内侧壁斜视手托，目标覆盖五指并避开顶部运动机构遮挡（待样机实测验证）。</p></div>
       </div>
       <div class="card zoom-card">
         <img src="img/detail_3.jpg" alt="单甲精准光斑验证">
@@ -162,7 +163,7 @@ td.strong { font-weight: 700; color: var(--ink); white-space: nowrap; }
   <div class="sec-title"><span class="bar"></span>工作原理与核心参数</div>
   <div class="grid-2">
     <div class="card pad">
-<svg viewBox="0 0 600 250" width="100%" style="display:block">
+<svg viewBox="0 0 600 268" width="100%" style="display:block">
   <defs><marker id="ar2" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#0f4c81"/></marker></defs>
   <text x="10" y="22" font-size="15" font-weight="700" fill="#111827">视觉识别 → 三轴定位 → 联锁安全照光闭环</text>
   <rect x="14" y="54" width="122" height="68" rx="12" fill="#fff7ed" stroke="#d95d2b" stroke-width="1.8"/>
@@ -180,10 +181,12 @@ td.strong { font-weight: 700; color: var(--ink); white-space: nowrap; }
   <path d="M136,88 L160,88" stroke="#0f4c81" stroke-width="2" marker-end="url(#ar2)"/>
   <path d="M290,88 L314,88" stroke="#0f4c81" stroke-width="2" marker-end="url(#ar2)"/>
   <path d="M444,88 L468,88" stroke="#0f4c81" stroke-width="2" marker-end="url(#ar2)"/>
-  <rect x="14" y="152" width="572" height="74" rx="12" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"/>
-  <text x="30" y="176" font-size="13" font-weight="700" fill="#111827">光学与安全实测原则（避免无效设计）</text>
-  <text x="30" y="196" font-size="12" fill="#4b5563">• 固定椭圆孔上下移（Z 轴）仅在近似点光源的标定区间内可调光斑直径；不同指宽另配可换孔片。</text>
-  <text x="30" y="214" font-size="12" fill="#4b5563">• 联锁保护：机构移动中、识别丢失或检测到手部移位 → 立即熄灯，防止光线照到周围皮肤。</text>
+  <rect x="14" y="148" width="572" height="106" rx="12" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"/>
+  <text x="28" y="170" font-size="13" font-weight="700" fill="#111827">光学、视野与封闭遮光实测原则</text>
+  <text x="28" y="191" font-size="11.5" fill="#4b5563">• 先拍后遮避盲区：识别前遮光头先回停靠位让出视野，侧视广角一次拍全五指</text>
+  <text x="38" y="209" font-size="11.5" fill="#4b5563">后再逐指对准；不同甲宽另配 S/M/L 可换孔片。</text>
+  <text x="28" y="231" font-size="11.5" fill="#4b5563">• 全封闭防裸露：暗箱 + 手腕遮光帘 + 开盖硬断电联锁；移动/移位即熄灯，</text>
+  <text x="38" y="247" font-size="11.5" fill="#4b5563">课堂全程仅用假手 + 安全可见光。</text>
 </svg>
 </div>
     <div class="card pad"><div class="kv-list"><div class="kv"><span class="k">课程总时长</span><span class="v">30 小时（15 次课 × 2 小时）</span></div><div class="kv"><span class="k">核心痛点</span><span class="v">传统 UV 灯全手普照伤皮肤、戴手套麻烦</span></div><div class="kv"><span class="k">相机布置</span><span class="v">箱体侧斜置安装，避开顶部三轴遮挡</span></div><div class="kv"><span class="k">定位方式</span><span class="v">XY 逐指对准椭圆孔 + Z 轴标定高度/可换孔片</span></div><div class="kv"><span class="k">课堂安全形态</span><span class="v">假手模型 + 低功率安全可见光斑验证</span></div><div class="kv"><span class="k">核心量化验收</span><span class="v">五指覆盖率、边缘越界率、移位即熄灯</span></div></div></div>
@@ -193,7 +196,7 @@ td.strong { font-weight: 700; color: var(--ink); white-space: nowrap; }
   <div class="card">
     <table>
       <thead><tr><th>模块</th><th>推荐选型</th><th>主要作用</th><th>实装边界</th></tr></thead>
-      <tbody><tr><td class='strong'>三轴运动模组</td><td>小型铝型材箱体 + 42/28 步进电机×3 + 丝杠光轴 + 限位开关</td><td>带动遮光孔头完成 XYZ 精准位移</td><td>Z 轴行程先做高度-斑径标定，不靠猜测</td></tr><tr><td class='strong'>视觉与主控</td><td>USB 广角微距摄像头 + 树莓派 / 上位机 Python(OpenCV) + ESP32/GRBL 控制板</td><td>侧视识别五指并换算机械坐标</td><td>需做棋盘格单应性标定消除侧视透视畸变</td></tr><tr><td class='strong'>光学与遮光头</td><td>高指向单颗可见光验证灯珠 + 3D 打印遮光筒 + 磁吸可换椭圆孔片（S/M/L）</td><td>形成清晰低半影单甲光斑</td><td>多颗大面积灯珠易生半影，首版选近似点光源</td></tr><tr><td class='strong'>箱体与手托</td><td>半封闭遮光外壳（配可视化观察窗）+ 硅胶指托定位槽 + 演示假手</td><td>固定手部姿态与课堂安全演示</td><td>学生阶段不直接对真人皮肤使用高功率 UV</td></tr></tbody>
+      <tbody><tr><td class='strong'>三轴运动模组</td><td>小型铝型材箱体 + 42/28 步进电机×3 + 丝杠光轴 + 限位开关</td><td>带动遮光孔头完成 XYZ 精准位移</td><td>Z 轴行程先做高度-斑径标定，不靠猜测</td></tr><tr><td class='strong'>视觉与主控</td><td>USB 广角微距摄像头 + 树莓派 / 上位机 Python(OpenCV) + ESP32/GRBL 控制板</td><td>侧视识别五指并换算机械坐标</td><td>需做棋盘格单应性标定消除侧视透视畸变</td></tr><tr><td class='strong'>光学与遮光头</td><td>高指向单颗可见光验证灯珠 + 3D 打印遮光筒 + 磁吸可换椭圆孔片（S/M/L）</td><td>形成清晰低半影单甲光斑</td><td>多颗大面积灯珠易生半影，首版选近似点光源</td></tr><tr><td class='strong'>箱体与手托</td><td>全封闭暗箱外壳（配匹配波段滤光观察窗 + 柔性手腕遮光帘 + 开盖微动/霍尔联锁）+ 硅胶指托槽 + 演示假手</td><td>限制光源不裸露、固定手部姿态与开盖硬断电</td><td>试纸仅用于初筛；学生阶段一律用假手 + 安全可见光</td></tr></tbody>
     </table>
   </div>
 
@@ -208,7 +211,7 @@ td.strong { font-weight: 700; color: var(--ink); white-space: nowrap; }
       <div class="stage-card">
         <span class="stage-num">阶段 2 · 第 4–7 课（8h）</span>
         <h3>箱体搭建与 XYZ 三轴控制</h3>
-        <ul><li>组装桌面半封闭铝型材框架、手托槽与三轴丝杠模组</li><li>完成步进驱动、限位回零与串口/G-code 坐标移动</li><li>编写五点巡检测试脚本并测定位重复精度</li></ul>
+        <ul><li>组装桌面全封闭暗箱铝型材框架、手腕遮光帘、手托槽与三轴丝杠模组</li><li>完成步进驱动、限位回零与串口/G-code 坐标移动</li><li>编写五点巡检测试脚本并测定位重复精度</li></ul>
         <div class="stage-check">验收：指令输入 (X,Y,Z) 定位误差 ≤ 1 mm，限位保护 100% 触发</div>
       </div>
       <div class="stage-card">
@@ -224,19 +227,19 @@ td.strong { font-weight: 700; color: var(--ink); white-space: nowrap; }
         <div class="stage-check">验收：连续 3 轮五指巡检均准确覆甲、移动立即熄灯、无机构碰撞</div>
       </div></div>
 
-  <div class="sec-title"><span class="bar"></span>安全边界与验收标准</div>
+  <div class="sec-title"><span class="bar"></span>安全边界与关键验证方法</div>
   <div class="safe-grid">
       <div class="safe-item">
-        <b>课堂一律假手 + 可见光</b>
-        <p>研发、调试与答辩阶段仅使用硅胶假手与低功率安全可见光验证定位，避免紫外线误伤。</p>
+        <b>视野与遮光板冲突怎么验证（待样机实测）</b>
+        <p>不用大块移动遮板挡镜头，改为紧凑遮光筒 +「先回停靠位拍全五指、再逐指移位照光」。样机阶段须实拍停靠位与大/小拇指极限位画面，验无盲区后再锁定侧视广角倾角。</p>
       </div>
       <div class="safe-item">
-        <b>运动/移位自动熄灯联锁</b>
-        <p>只有三轴完全停稳且视觉确认指甲未移位时才允许开灯；任一异常立即切断光源。</p>
+        <b>封闭遮光与防裸露怎么验证（待样机实测）</b>
+        <p>采用全封闭暗箱 + 手腕柔性遮光帘 + 开盖硬断电联锁，光源装于定向遮光筒内不裸露。试纸仅用于初筛；若后续启用真 UV，须按实际波段核验观察窗透过率，用校准仪器实测窗体、接缝与手腕口外泄及联锁断电时间。</p>
       </div>
       <div class="safe-item warn">
-        <b>实事求是的光学边界</b>
-        <p>不宣称「绝对零皮肤照射」；Z 轴仅在标定区间内微调斑径，不同甲宽通过可换椭圆孔片精确匹配。</p>
+        <b>课堂安全与光学边界</b>
+        <p>研发、调试与答辩全程仅用硅胶假手 + 低功率安全可见光（不上真人 UV）；机构移动或手部移位即熄灯，不同甲宽靠可换 S/M/L 椭圆孔片匹配。</p>
       </div></div>
 
   <div class="footer-bar">
