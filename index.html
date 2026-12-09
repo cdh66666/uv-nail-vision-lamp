@@ -72,15 +72,27 @@ td.strong { font-weight: 700; color: var(--ink); white-space: nowrap; }
 .footer-bar .right { text-align: right; }
 .footer-bar .price { font-size: 36px; font-weight: 800; color: #ffd166; line-height: 1.1; }
 .footer-bar .note { font-size: 12px; opacity: 0.8; margin-top: 4px; }
+.anim-card { background: var(--card); border: 1px solid var(--line); border-radius: 20px; overflow: hidden; box-shadow: 0 2px 12px rgba(17,24,39,0.04); padding: 18px 20px; }
+.anim-top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 12px; }
+.anim-status { font-size: 14px; font-weight: 700; color: var(--accent); background: var(--accent-soft); padding: 6px 12px; border-radius: 999px; }
+.anim-controls { display: flex; flex-wrap: wrap; gap: 6px; }
+.anim-btn { border: 1px solid var(--line); background: #fff; color: var(--ink); border-radius: 999px; padding: 5px 12px; font-size: 12.5px; font-weight: 600; cursor: pointer; }
+.anim-btn.active { background: var(--accent); border-color: var(--accent); color: #fff; }
+.anim-btn.warn { border-color: #f59e0b; color: #b45309; background: #fffbeb; }
+.anim-canvas-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.anim-canvas-wrap { width: 100%; border: 1px solid var(--line); border-radius: 14px; overflow: hidden; background: #0f172a; }
+.anim-canvas-wrap canvas { width: 100%; height: auto; display: block; }
+.anim-caption { margin-top: 10px; font-size: 13px; line-height: 1.6; color: #374151; background: #f8fafc; border-radius: 10px; padding: 10px 14px; border: 1px solid var(--line); }
 @media (max-width: 820px) {
   .wrap { padding: 20px 14px 36px; }
   h1 { font-size: 26px; }
-  .grid-3, .grid-2, .stage-grid, .stage-grid.cols-3, .safe-grid { grid-template-columns: 1fr; }
+  .grid-3, .grid-2, .stage-grid, .stage-grid.cols-3, .safe-grid, .anim-canvas-grid { grid-template-columns: 1fr; }
 }
 @media print {
   @page { size: A4 portrait; margin: 10mm; }
   body { background: #fff; }
-  .pill.dl { display: none; }
+  .pill.dl, .anim-controls { display: none; }
+  .anim-card { display: none; }
   .wrap { max-width: 100%; padding: 6px 10px; }
   .card, .stage-card, .safe-item { break-inside: avoid; box-shadow: none; }
   .sec-title { break-after: avoid; margin-top: 16px; }
@@ -105,45 +117,420 @@ td.strong { font-weight: 700; color: var(--ink); white-space: nowrap; }
       <svg class="overlay" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice">
         
     <g>
-      <polyline points="785,255 348,165 330,165" fill="none" stroke="#0f4c81" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
-      <circle cx="785" cy="255" r="6" fill="#fff" stroke="#0f4c81" stroke-width="3"/>
+      <polyline points="860,295 348,165 330,165" fill="none" stroke="#0f4c81" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle cx="860" cy="295" r="6" fill="#fff" stroke="#0f4c81" stroke-width="3"/>
       <rect x="88" y="141" width="242" height="48" rx="10" fill="rgba(255,255,255,0.93)" stroke="rgba(15,76,129,0.22)" stroke-width="1.2"/>
       <text x="322" y="161" text-anchor="end" font-size="16" font-weight="700" fill="#111827">① XYZ 三轴定位平台</text>
       <text x="322" y="180" text-anchor="end" font-size="12.5" fill="#4b5563">步进丝杠精确定位 · 逐指移动</text>
     </g>
     <g>
-      <polyline points="815,420 348,375 330,375" fill="none" stroke="#d95d2b" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
-      <circle cx="815" cy="420" r="6" fill="#fff" stroke="#d95d2b" stroke-width="3"/>
-      <rect x="102" y="351" width="228" height="48" rx="10" fill="rgba(255,255,255,0.93)" stroke="rgba(15,76,129,0.22)" stroke-width="1.2"/>
-      <text x="322" y="371" text-anchor="end" font-size="16" font-weight="700" fill="#111827">② 椭圆形镂空遮光孔头</text>
-      <text x="322" y="390" text-anchor="end" font-size="12.5" fill="#4b5563">仅透出单个指甲区域 · 支持换孔片</text>
+      <polyline points="475,560 348,560 330,560" fill="none" stroke="#0f4c81" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle cx="475" cy="560" r="6" fill="#fff" stroke="#0f4c81" stroke-width="3"/>
+      <rect x="64" y="536" width="266" height="48" rx="10" fill="rgba(255,255,255,0.93)" stroke="rgba(15,76,129,0.22)" stroke-width="1.2"/>
+      <text x="322" y="556" text-anchor="end" font-size="16" font-weight="700" fill="#111827">⑤ 柔性手腕遮光帘 + 指托槽</text>
+      <text x="322" y="575" text-anchor="end" font-size="12.5" fill="#4b5563">全封闭暗箱防漏光 · 稳定手部姿态</text>
     </g>
     <g>
-      <polyline points="810,505 348,575 330,575" fill="none" stroke="#0f4c81" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
-      <circle cx="810" cy="505" r="6" fill="#fff" stroke="#0f4c81" stroke-width="3"/>
-      <rect x="52" y="551" width="278" height="48" rx="10" fill="rgba(255,255,255,0.93)" stroke="rgba(15,76,129,0.22)" stroke-width="1.2"/>
-      <text x="322" y="571" text-anchor="end" font-size="16" font-weight="700" fill="#111827">③ 单甲精准光斑（假手演示）</text>
-      <text x="322" y="590" text-anchor="end" font-size="12.5" fill="#4b5563">课堂用低功率可见光验证覆盖率</text>
+      <polyline points="965,515 1292,260 1310,260" fill="none" stroke="#d95d2b" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle cx="965" cy="515" r="6" fill="#fff" stroke="#d95d2b" stroke-width="3"/>
+      <rect x="1310" y="236" width="236" height="48" rx="10" fill="rgba(255,255,255,0.93)" stroke="rgba(15,76,129,0.22)" stroke-width="1.2"/>
+      <text x="1318" y="256" text-anchor="start" font-size="16" font-weight="700" fill="#111827">② 遮光筒与椭圆遮光孔</text>
+      <text x="1318" y="275" text-anchor="start" font-size="12.5" fill="#4b5563">灯珠内置于筒顶 · 支持换 S/M/L 孔片</text>
     </g>
     <g>
-      <polyline points="1135,255 1292,210 1310,210" fill="none" stroke="#d95d2b" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
-      <circle cx="1135" cy="255" r="6" fill="#fff" stroke="#d95d2b" stroke-width="3"/>
-      <rect x="1310" y="186" width="228" height="48" rx="10" fill="rgba(255,255,255,0.93)" stroke="rgba(15,76,129,0.22)" stroke-width="1.2"/>
-      <text x="1318" y="206" text-anchor="start" font-size="16" font-weight="700" fill="#111827">④ 侧斜置视觉摄像头</text>
-      <text x="1318" y="225" text-anchor="start" font-size="12.5" fill="#4b5563">避开顶部机构遮挡 · 识别五指位置</text>
+      <polyline points="1060,475 1292,475 1310,475" fill="none" stroke="#d95d2b" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle cx="1060" cy="475" r="6" fill="#fff" stroke="#d95d2b" stroke-width="3"/>
+      <rect x="1310" y="451" width="228" height="48" rx="10" fill="rgba(255,255,255,0.93)" stroke="rgba(15,76,129,0.22)" stroke-width="1.2"/>
+      <text x="1318" y="471" text-anchor="start" font-size="16" font-weight="700" fill="#111827">④ 侧斜置视觉摄像头</text>
+      <text x="1318" y="490" text-anchor="start" font-size="12.5" fill="#4b5563">避开顶部机构遮挡 · 识别五指位置</text>
     </g>
     <g>
-      <polyline points="950,650 1292,680 1310,680" fill="none" stroke="#0f4c81" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
-      <circle cx="950" cy="650" r="6" fill="#fff" stroke="#0f4c81" stroke-width="3"/>
-      <rect x="1310" y="656" width="192" height="48" rx="10" fill="rgba(255,255,255,0.93)" stroke="rgba(15,76,129,0.22)" stroke-width="1.2"/>
-      <text x="1318" y="676" text-anchor="start" font-size="16" font-weight="700" fill="#111827">⑤ 底部指托定位槽</text>
-      <text x="1318" y="695" text-anchor="start" font-size="12.5" fill="#4b5563">稳定手部姿态 · 防移动越界</text>
+      <polyline points="955,635 1292,665 1310,665" fill="none" stroke="#0f4c81" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle cx="955" cy="635" r="6" fill="#fff" stroke="#0f4c81" stroke-width="3"/>
+      <rect x="1310" y="641" width="252" height="48" rx="10" fill="rgba(255,255,255,0.93)" stroke="rgba(15,76,129,0.22)" stroke-width="1.2"/>
+      <text x="1318" y="661" text-anchor="start" font-size="16" font-weight="700" fill="#111827">③ 单甲精准光斑（假手演示）</text>
+      <text x="1318" y="680" text-anchor="start" font-size="12.5" fill="#4b5563">课堂用低功率可见光验证覆盖率</text>
     </g>
       </svg>
-      <span class="concept-tag">概念效果图 · 实机以课堂试装为准</span>
+      <span class="concept-tag">概念效果图（正面观察窗剖视示意）· 实机以课堂试装为准</span>
     </div>
     <div class="legend-strip"><span><b>①</b>XYZ 三轴定位平台（步进丝杠逐指精准移动）</span><span><b>②</b>椭圆形镂空遮光孔头（支持更换 S/M/L 孔片）</span><span><b>③</b>单甲精准光斑（课堂用假手 + 低功率可见光，不做真人 UV）</span><span><b>④</b>侧斜置视觉摄像头（避开顶部遮挡，识别五指位置）</span><span><b>⑤</b>底部指托定位槽（稳定手部姿态）</span></div>
   </div>
+
+  <div class="sec-title"><span class="bar"></span>运作原理动态演示（看懂光源从哪来、怎么逐指照光）</div>
+  <div class="anim-card">
+    <div class="anim-top">
+      <div class="anim-status" id="animStatus">步骤 1/4：遮光筒退回停靠位 · 侧视摄像头一次拍全五指</div>
+      <div class="anim-controls">
+        <button class="anim-btn active" id="btnToggle" type="button">暂停演示</button>
+        <button class="anim-btn" id="btnStep1" type="button">1. 停靠拍照</button>
+        <button class="anim-btn" id="btnStep2" type="button">2. XY 移动(熄灯)</button>
+        <button class="anim-btn" id="btnStep3" type="button">3. 精准照单甲</button>
+        <button class="anim-btn warn" id="btnInterlock" type="button">测试开盖/移位断电</button>
+      </div>
+    </div>
+    <div class="anim-canvas-grid">
+      <div class="anim-canvas-wrap"><canvas id="nailAnimSide" width="520" height="400"></canvas></div>
+      <div class="anim-canvas-wrap"><canvas id="nailAnimTop" width="520" height="400"></canvas></div>
+    </div>
+    <div class="anim-caption">
+      <b>一图看懂「UV 光怎么产生 &amp; 为什么不裸露」：</b>顶部三轴带着一个<b>黑色不透光遮光筒</b>移动，<b>光源灯珠装在遮光筒内部顶端</b>（课堂阶段用 5V 安全可见光 LED，后续真机对应单颗 UV LED），光线只能在筒内垂直向下穿过底部的<b>椭圆形镂空孔片</b>，精准落在当前这 1 枚指甲上；周围皮肤被遮光筒与孔片遮住，整个暗箱外壳 + 手腕遮光帘锁住散射光，移动/手晃/开盖瞬间立刻熄灯并锁定，须手动复位后回停靠位重拍。
+    </div>
+  </div>
+  <script>
+  (function(){
+    const cvSide = document.getElementById('nailAnimSide');
+    const cvTop = document.getElementById('nailAnimTop');
+    if (!cvSide || !cvTop) return;
+    const ctxS = cvSide.getContext('2d');
+    const ctxT = cvTop.getContext('2d');
+    const statusEl = document.getElementById('animStatus');
+    const btnToggle = document.getElementById('btnToggle');
+    const btnInterlock = document.getElementById('btnInterlock');
+
+    // Five nails in top-view canvas (520x400)
+    const nails = [
+      { id: 1, name: '大拇指', x: 118, y: 266, rx: 16, ry: 21, ang: -0.35 },
+      { id: 2, name: '食指',   x: 192, y: 152, rx: 13, ry: 19, ang: -0.08 },
+      { id: 3, name: '中指',   x: 256, y: 128, rx: 13, ry: 20, ang: 0.0 },
+      { id: 4, name: '无名指', x: 320, y: 148, rx: 12, ry: 18, ang: 0.08 },
+      { id: 5, name: '小拇指', x: 378, y: 198, rx: 11, ry: 16, ang: 0.18 },
+    ];
+    const parkPos = { x: 432, y: 84 };
+
+    let playing = true;
+    let interlockLatched = false;
+    let latchedPos = { x: nails[2].x, y: nails[2].y, doneCount: 2, activeNail: 2 };
+    let t = 0;
+    const CYCLE = 16.0;
+
+    function lerp(a, b, u){ return a + (b - a) * u; }
+    function smooth(u){ u = Math.max(0, Math.min(1, u)); return u * u * (3 - 2 * u); }
+
+    function getState(sec){
+      if (interlockLatched) {
+        return { phase: 'interlock', headX: latchedPos.x, headY: latchedPos.y, zDown: 0.15, lampOn: false, camScan: 0,
+          activeNail: latchedPos.activeNail, doneCount: latchedPos.doneCount,
+          text: '⚠️ 安全联锁已触发并锁定：灯珠保持熄灭，请点「复位联锁」回停靠位重新拍照' };
+      }
+      const c = sec % CYCLE;
+      if (c < 3.0) {
+        return { phase: 'scan', headX: parkPos.x, headY: parkPos.y, zDown: 0.0, lampOn: false, camScan: c / 3.0, activeNail: -1, doneCount: 0,
+          text: '步骤 1/4：遮光筒退回右上停靠位（熄灯）· 侧视广角摄像头一次拍全 5 枚指甲坐标' };
+      }
+      if (c < 15.0) {
+        const rel = c - 3.0;
+        const idx = Math.min(4, Math.floor(rel / 2.4));
+        const sub = rel - idx * 2.4;
+        const prev = idx === 0 ? parkPos : nails[idx - 1];
+        const curr = nails[idx];
+        if (sub < 0.8) {
+          const u = smooth(sub / 0.8);
+          return { phase: 'move', headX: lerp(prev.x, curr.x, u), headY: lerp(prev.y, curr.y, u), zDown: 0.0, lampOn: false, camScan: 0, activeNail: idx, doneCount: idx,
+            text: `步骤 2/4：XY 丝杠移动遮光筒 → 对准第 ${idx+1} 指（${curr.name}），移动期间灯珠保持熄灭` };
+        } else if (sub < 1.1) {
+          const u = smooth((sub - 0.8) / 0.3);
+          return { phase: 'lower', headX: curr.x, headY: curr.y, zDown: u, lampOn: false, camScan: 0, activeNail: idx, doneCount: idx,
+            text: `步骤 3/4：Z 轴下降至标定高度，椭圆孔精准对准第 ${idx+1} 指（${curr.name}）` };
+        } else if (sub < 2.2) {
+          return { phase: 'cure', headX: curr.x, headY: curr.y, zDown: 1.0, lampOn: true, camScan: 0, activeNail: idx, doneCount: idx,
+            text: `步骤 3/4：筒内灯珠点亮 → 光线仅经椭圆孔照亮第 ${idx+1} 指（${curr.name}），周围皮肤全遮挡` };
+        } else {
+          const u = 1.0 - smooth((sub - 2.2) / 0.2);
+          return { phase: 'lift', headX: curr.x, headY: curr.y, zDown: u, lampOn: false, camScan: 0, activeNail: idx, doneCount: idx + 1,
+            text: `步骤 4/4：第 ${idx+1} 指完成，立即熄灯抬起准备切换下一指` };
+        }
+      }
+      const u = smooth((c - 15.0) / 1.0);
+      return { phase: 'return', headX: lerp(nails[4].x, parkPos.x, u), headY: lerp(nails[4].y, parkPos.y, u), zDown: 0.0, lampOn: false, camScan: 0, activeNail: -1, doneCount: 5,
+        text: '步骤 4/4：五指全部完成 · 熄灯回停靠位等待下一只手' };
+    }
+
+    function drawSideView(ctx, st) {
+      ctx.clearRect(0, 0, 520, 400);
+      ctx.fillStyle = '#111827';
+      ctx.fillRect(0, 0, 520, 400);
+
+      ctx.fillStyle = '#f1f5f9';
+      ctx.font = 'bold 15px "Microsoft YaHei", sans-serif';
+      ctx.fillText('① 侧剖视图：光源内置筒顶 · 暗箱锁光不裸露', 18, 30);
+
+      ctx.strokeStyle = '#64748b';
+      ctx.lineWidth = 4;
+      ctx.strokeRect(36, 56, 448, 306);
+      ctx.fillStyle = '#cbd5e1';
+      ctx.font = '13px "Microsoft YaHei", sans-serif';
+      ctx.fillText('全封闭暗箱外壳（配开盖断电联锁）', 48, 76);
+
+      ctx.fillStyle = '#334155';
+      ctx.fillRect(44, 90, 432, 10);
+      ctx.fillStyle = '#94a3b8';
+      ctx.fillText('XYZ 三轴导轨', 378, 82);
+
+      const sideX = 126 + ((st.headX - 118) / (432 - 118)) * 280;
+      const barrelTop = 100 + st.zDown * 52;
+      const barrelH = 96;
+
+      ctx.fillStyle = '#cbd5e1';
+      ctx.fillRect(sideX - 4, 90, 8, barrelTop - 90 + 8);
+
+      ctx.fillStyle = '#1e293b';
+      ctx.strokeStyle = st.lampOn ? '#a78bfa' : '#94a3b8';
+      ctx.lineWidth = 2.5;
+      ctx.fillRect(sideX - 28, barrelTop, 56, barrelH);
+      ctx.strokeRect(sideX - 28, barrelTop, 56, barrelH);
+
+      ctx.fillStyle = st.lampOn ? '#c084fc' : '#475569';
+      ctx.beginPath();
+      ctx.arc(sideX, barrelTop + 18, 10, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.fillStyle = '#f8fafc';
+      ctx.font = 'bold 12.5px "Microsoft YaHei", sans-serif';
+      ctx.fillText(st.lampOn ? '灯珠亮' : '灯珠灭', sideX - 19, barrelTop - 6);
+
+      const plateY = barrelTop + barrelH;
+      ctx.fillStyle = '#f59e0b';
+      ctx.fillRect(sideX - 35, plateY - 4, 25, 6);
+      ctx.fillRect(sideX + 10, plateY - 4, 25, 6);
+
+      ctx.fillStyle = '#1e293b';
+      ctx.fillRect(42, 336, 436, 22);
+      ctx.fillStyle = '#cbd5e1';
+      ctx.font = '12.5px "Microsoft YaHei", sans-serif';
+      ctx.fillText('底部指托定位槽', 212, 352);
+
+      ctx.fillStyle = '#334155';
+      ctx.fillRect(32, 266, 14, 74);
+      ctx.fillStyle = '#fbbf24';
+      ctx.fillText('手腕遮光帘', 50, 282);
+      ctx.fillText('(防漏光)', 50, 298);
+
+      ctx.fillStyle = '#e2b596';
+      ctx.beginPath();
+      ctx.roundRect(42, 304, 276, 32, 14);
+      ctx.fill();
+      const nailX = Math.max(126, Math.min(300, sideX));
+      ctx.fillStyle = st.lampOn ? '#f472b6' : '#fda4af';
+      ctx.beginPath();
+      ctx.roundRect(nailX - 11, 301, 22, 7, 3);
+      ctx.fill();
+
+      if (st.lampOn) {
+        const grad = ctx.createLinearGradient(0, barrelTop + 18, 0, 304);
+        grad.addColorStop(0, 'rgba(192,132,252,0.88)');
+        grad.addColorStop(1, 'rgba(168,85,247,0.48)');
+        ctx.fillStyle = grad;
+        ctx.beginPath();
+        ctx.moveTo(sideX - 8, barrelTop + 22);
+        ctx.lineTo(sideX + 8, barrelTop + 22);
+        ctx.lineTo(sideX + 10, plateY);
+        ctx.lineTo(sideX + 13, 304);
+        ctx.lineTo(sideX - 13, 304);
+        ctx.lineTo(sideX - 10, plateY);
+        ctx.closePath();
+        ctx.fill();
+
+        ctx.fillStyle = 'rgba(216,180,254,0.85)';
+        ctx.beginPath();
+        ctx.ellipse(sideX, 304, 15, 5, 0, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      ctx.fillStyle = '#38bdf8';
+      ctx.fillRect(462, 156, 18, 26);
+      ctx.fillStyle = '#7dd3fc';
+      ctx.font = '12.5px "Microsoft YaHei", sans-serif';
+      ctx.fillText('侧视广角', 416, 148);
+
+      if (st.phase === 'scan') {
+        ctx.fillStyle = 'rgba(56,189,248,0.16)';
+        ctx.beginPath();
+        ctx.moveTo(462, 169);
+        ctx.lineTo(115, 300);
+        ctx.lineTo(345, 332);
+        ctx.closePath();
+        ctx.fill();
+      }
+
+      const lblX = sideX > 310 ? sideX - 132 : sideX + 34;
+      ctx.fillStyle = '#e2e8f0';
+      ctx.font = '12.5px "Microsoft YaHei", sans-serif';
+      ctx.fillText('遮光筒(内藏灯珠)', lblX, barrelTop + 44);
+      ctx.fillStyle = '#fbbf24';
+      ctx.fillText('可换椭圆孔片', lblX, plateY + 4);
+
+      if (st.phase === 'interlock') {
+        ctx.fillStyle = 'rgba(239,68,68,0.26)';
+        ctx.fillRect(36, 56, 448, 306);
+        ctx.fillStyle = '#fecaca';
+        ctx.font = 'bold 16px "Microsoft YaHei", sans-serif';
+        ctx.fillText('联锁已触发锁定：灯珠熄灭', 152, 206);
+        ctx.font = '13px "Microsoft YaHei", sans-serif';
+        ctx.fillText('须手动点击「复位联锁」后回停靠位重拍', 132, 230);
+      }
+    }
+
+    function drawTopView(ctx, st) {
+      ctx.clearRect(0, 0, 520, 400);
+      ctx.fillStyle = '#111827';
+      ctx.fillRect(0, 0, 520, 400);
+
+      ctx.fillStyle = '#f1f5f9';
+      ctx.font = 'bold 15px "Microsoft YaHei", sans-serif';
+      ctx.fillText('② 俯视图：先拍全五指 → XY 逐指精准照光', 18, 30);
+
+      ctx.strokeStyle = '#64748b';
+      ctx.setLineDash([4, 4]);
+      ctx.strokeRect(396, 58, 74, 50);
+      ctx.setLineDash([]);
+      ctx.fillStyle = '#cbd5e1';
+      ctx.font = '12.5px "Microsoft YaHei", sans-serif';
+      ctx.fillText('停靠位', 414, 124);
+
+      ctx.fillStyle = '#d6a484';
+      ctx.beginPath();
+      ctx.ellipse(256, 316, 92, 62, 0, 0, Math.PI * 2);
+      ctx.fill();
+      const fingerBases = [
+        [172, 308], [202, 260], [256, 255], [310, 262], [354, 285]
+      ];
+      nails.forEach((n, i) => {
+        ctx.strokeStyle = '#e2b596';
+        ctx.lineWidth = i === 0 ? 32 : 26;
+        ctx.lineCap = 'round';
+        ctx.beginPath();
+        ctx.moveTo(fingerBases[i][0], fingerBases[i][1]);
+        ctx.lineTo(n.x, n.y + 8);
+        ctx.stroke();
+
+        ctx.save();
+        ctx.translate(n.x, n.y);
+        ctx.rotate(n.ang);
+        const isDone = i < st.doneCount;
+        const isLit = st.lampOn && i === st.activeNail;
+        ctx.fillStyle = isLit ? '#d8b4fe' : (isDone ? '#86efac' : '#fecdd3');
+        ctx.strokeStyle = isLit ? '#a855f7' : (isDone ? '#16a34a' : '#fb7185');
+        ctx.lineWidth = isLit ? 3 : 1.5;
+        ctx.beginPath();
+        ctx.ellipse(0, 0, n.rx, n.ry, 0, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.stroke();
+        ctx.restore();
+
+        if (st.phase === 'scan') {
+          ctx.strokeStyle = '#38bdf8';
+          ctx.lineWidth = 1.5;
+          ctx.strokeRect(n.x - 18, n.y - 23, 36, 46);
+        }
+        ctx.fillStyle = '#111827';
+        ctx.font = 'bold 12px "Microsoft YaHei", sans-serif';
+        ctx.fillText(String(n.id), n.x - 3.5, n.y + 4);
+      });
+
+      if (st.phase === 'scan') {
+        const sy = 80 + st.camScan * 275;
+        ctx.strokeStyle = 'rgba(56,189,248,0.85)';
+        ctx.lineWidth = 2;
+        ctx.beginPath(); ctx.moveTo(30, sy); ctx.lineTo(490, sy); ctx.stroke();
+      }
+
+      ctx.strokeStyle = 'rgba(148,163,184,0.45)';
+      ctx.lineWidth = 3;
+      ctx.beginPath(); ctx.moveTo(24, st.headY); ctx.lineTo(496, st.headY); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(st.headX, 52); ctx.lineTo(st.headX, 368); ctx.stroke();
+
+      ctx.fillStyle = 'rgba(30,41,59,0.88)';
+      ctx.strokeStyle = st.lampOn ? '#c084fc' : '#f59e0b';
+      ctx.lineWidth = 2.5;
+      ctx.beginPath();
+      ctx.arc(st.headX, st.headY, 32, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.stroke();
+
+      ctx.fillStyle = st.lampOn ? 'rgba(192,132,252,0.92)' : 'rgba(15,23,42,0.9)';
+      ctx.beginPath();
+      ctx.ellipse(st.headX, st.headY, 13, 19, 0, 0, Math.PI * 2);
+      ctx.fill();
+
+      ctx.fillStyle = '#cbd5e1';
+      ctx.font = '12.5px "Microsoft YaHei", sans-serif';
+      ctx.fillText('粉=待照  紫=照光中  绿=已完成  黑环=遮光筒（仅椭圆孔透光）', 22, 386);
+    }
+
+    const btnStep1 = document.getElementById('btnStep1');
+    const btnStep2 = document.getElementById('btnStep2');
+    const btnStep3 = document.getElementById('btnStep3');
+    const lockableBtns = [btnToggle, btnStep1, btnStep2, btnStep3];
+
+    function updateInterlockBtn() {
+      lockableBtns.forEach(b => {
+        if (!b) return;
+        b.disabled = interlockLatched;
+        b.style.opacity = interlockLatched ? '0.45' : '1';
+        b.style.cursor = interlockLatched ? 'not-allowed' : 'pointer';
+      });
+      if (interlockLatched) {
+        btnInterlock.textContent = '复位联锁（回停靠位重拍）';
+        btnInterlock.style.background = '#dc2626';
+        btnInterlock.style.color = '#fff';
+        btnInterlock.style.borderColor = '#dc2626';
+      } else {
+        btnInterlock.textContent = '测试开盖/移位断电';
+        btnInterlock.style.background = '#fffbeb';
+        btnInterlock.style.color = '#b45309';
+        btnInterlock.style.borderColor = '#f59e0b';
+      }
+    }
+
+    let lastTs = performance.now();
+    function frame(now) {
+      const dt = Math.min(0.05, (now - lastTs) / 1000);
+      lastTs = now;
+      if (playing && !interlockLatched) t += dt;
+      const st = getState(t);
+      statusEl.textContent = st.text;
+      drawSideView(ctxS, st);
+      drawTopView(ctxT, st);
+      requestAnimationFrame(frame);
+    }
+    requestAnimationFrame(frame);
+
+    btnToggle.addEventListener('click', () => {
+      if (interlockLatched) return; // Must explicitly reset interlock first
+      playing = !playing;
+      btnToggle.textContent = playing ? '暂停演示' : '继续播放';
+      btnToggle.classList.toggle('active', playing);
+    });
+    function jumpTo(sec) {
+      if (interlockLatched) return; // Interlock cannot be bypassed by step buttons
+      t = sec;
+      playing = true;
+      btnToggle.textContent = '暂停演示';
+      btnToggle.classList.add('active');
+    }
+    btnStep1.addEventListener('click', () => jumpTo(0.8));
+    btnStep2.addEventListener('click', () => jumpTo(3.3));
+    btnStep3.addEventListener('click', () => jumpTo(4.4));
+    btnInterlock.addEventListener('click', () => {
+      if (!interlockLatched) {
+        const cur = getState(t);
+        latchedPos = { x: cur.headX, y: cur.headY, doneCount: cur.doneCount, activeNail: cur.activeNail };
+        interlockLatched = true;
+        playing = false;
+        btnToggle.textContent = '继续播放';
+        btnToggle.classList.remove('active');
+        updateInterlockBtn();
+      } else {
+        interlockLatched = false;
+        t = 0.0; // Return to parked position and re-scan
+        playing = true;
+        btnToggle.textContent = '暂停演示';
+        btnToggle.classList.add('active');
+        updateInterlockBtn();
+      }
+    });
+  })();
+  </script>
 
   <div class="sec-title"><span class="bar"></span>关键结构细节</div>
   <div class="grid-3">
